@@ -34,6 +34,8 @@ RICS_V/
 │   └── spec_alu.md                 # Đặc tả khối ALU
 ├── src/                            # Mã nguồn Verilog (đang phát triển)
 ├── tb/                             # Testbench kiểm chứng (đang phát triển)
+├── sim/                            # Lưu log (*.log) và waveform (*.wlf) (git ignored)
+├── Makefile                        # Chạy mô phỏng QuestaSim / lint Verilator (Win & Ubuntu)
 ├── .gitignore
 └── README.md
 ```
@@ -48,7 +50,7 @@ RICS_V/
 | 2 | Program Counter (`pc`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
 | 3 | Instruction Memory (`imem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
 | 4 | Register File (`regfile`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
-| 5 | ALU (`alu`) | [spec_alu.md](docs/spec_alu.md) | 🔲 Chưa viết | 🔲 Chưa viết |
+| 5 | ALU (`alu`) | [spec_alu.md](docs/spec_alu.md) | [alu.v](src/alu.v) | [tb_alu.v](tb/tb_alu.v) |
 | 6 | Immediate Generator (`immgen`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
 | 7 | Branch Comparator (`branch_comp`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
 | 8 | Data Memory (`dmem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |

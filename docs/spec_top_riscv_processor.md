@@ -365,7 +365,7 @@ PC: PC = PC + 4                     ← PCSel=pc+4
 | 5.1 | Program Counter (PC) | `pc.v` | `spec_pc.md` | 🔲 Chưa viết |
 | 5.2 | Instruction Memory (IMEM) | `imem.v` | `spec_imem.md` | 🔲 Chưa viết |
 | 5.3 | Register File | `regfile.v` | `spec_regfile.md` | 🔲 Chưa viết |
-| 5.4 | ALU | `alu.v` | `spec_alu.md` | 📝 Đã viết spec |
+| 5.4 | ALU | `alu.v` | `spec_alu.md` | ✅ Đã verify (PASS) |
 | 5.5 | Immediate Generator | `immgen.v` | `spec_immgen.md` | 🔲 Chưa viết |
 | 5.6 | Branch Comparator | `branch_comp.v` | `spec_branch_comp.md` | 🔲 Chưa viết |
 | 5.7 | Data Memory (DMEM) | `dmem.v` | `spec_dmem.md` | 🔲 Chưa viết |
