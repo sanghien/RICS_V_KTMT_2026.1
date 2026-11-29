@@ -1,0 +1,62 @@
+# RISC-V RV32I Processor
+
+Đồ án môn **Kiến trúc máy tính (ET4040)**: Thiết kế và hiện thực bộ xử lý RISC-V 32-bit (**RV32I**) bằng ngôn ngữ mô tả phần cứng **Verilog**.
+
+---
+
+## 🎯 Mục tiêu & Phạm vi
+
+| Hạng mục | Chi tiết |
+|---|---|
+| **Tập lệnh (ISA)** | **RV32I** (37 lệnh — không bao gồm nhóm System: `ecall`, `ebreak`, `fence`, `csr`) |
+| **Kiến trúc** | Giai đoạn 1: **Single-Cycle** → Giai đoạn 2: **Pipeline 5 tầng** (Stalling + Forwarding) |
+| **Số lõi** | Single-core, 32-bit |
+| **Bộ nhớ** | Lý tưởng hoá (truy cập 1 chu kỳ), tách riêng `IMEM` và `DMEM` |
+| **Ngôn ngữ thiết kế** | Verilog |
+
+---
+
+## 🛠️ Công cụ sử dụng
+
+- **Mô phỏng chính:** QuestaSim
+- **Lint & mô phỏng nhanh:** Verilator
+- **Tổng hợp (Synthesis):** Vivado 24.2 *(nếu cần)*
+- **Kiểm chứng & đối chiếu:** Testbench tự kiểm tra + đối chiếu kết quả với **RIPES**
+
+---
+
+## 📁 Cấu trúc thư mục
+
+```text
+RICS_V/
+├── docs/                           # Tài liệu đặc tả (Spec)
+│   ├── spec_top_riscv_processor.md # Đặc tả tổng thể bộ xử lý
+│   └── spec_alu.md                 # Đặc tả khối ALU
+├── src/                            # Mã nguồn Verilog (đang phát triển)
+├── tb/                             # Testbench kiểm chứng (đang phát triển)
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 📋 Tiến độ thiết kế
+
+| # | Module | Spec | Verilog | Testbench |
+|---|--------|------|---------|-----------|
+| 1 | Top-level Processor | [spec_top_riscv_processor.md](docs/spec_top_riscv_processor.md) | 🔲 Chưa viết | 🔲 Chưa viết |
+| 2 | Program Counter (`pc`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 3 | Instruction Memory (`imem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 4 | Register File (`regfile`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 5 | ALU (`alu`) | [spec_alu.md](docs/spec_alu.md) | 🔲 Chưa viết | 🔲 Chưa viết |
+| 6 | Immediate Generator (`immgen`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 7 | Branch Comparator (`branch_comp`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 8 | Data Memory (`dmem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 9 | Control Unit (`control`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+
+---
+
+## 📚 Tài liệu tham chiếu
+
+- David A. Patterson & John L. Hennessy — *Computer Organization and Design, RISC-V Edition*
+- UC Berkeley CS 61C — *Great Ideas in Computer Architecture* (Dan Garcia & Bora Nikolić)
