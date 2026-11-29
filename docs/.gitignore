@@ -1,0 +1,31 @@
+# === Hệ điều hành & IDE ===
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+
+# === QuestaSim / ModelSim ===
+work/
+transcript
+*.wlf
+*.vstf
+*.mti
+modelsim.ini
+
+# === Verilator / Icarus Verilog / Waveform ===
+obj_dir/
+*.vcd
+*.fst
+*.vvp
+*.out
+
+# === Vivado (24.2) ===
+*.jou
+*.log
+*.str
+.Xil/
+*.runs/
+*.cache/
+*.sim/
+*.hw/
+*.ip_user_files/
