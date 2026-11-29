@@ -48,13 +48,13 @@ RICS_V/
 |---|--------|------|---------|-----------|
 | 1 | Top-level Processor | [spec_top_riscv_processor.md](docs/spec_top_riscv_processor.md) | 🔲 Chưa viết | 🔲 Chưa viết |
 | 2 | Program Counter (`pc`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
-| 3 | Instruction Memory (`imem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
-| 4 | Register File (`regfile`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 3 | Instruction Memory (`inst_mem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 4 | Register File (`reg_file`) | [spec_reg_file.md](docs/spec_reg_file.md) | [reg_file.v](src/reg_file.v) | [tb_reg_file.v](tb/tb_reg_file.v) |
 | 5 | ALU (`alu`) | [spec_alu.md](docs/spec_alu.md) | [alu.v](src/alu.v) | [tb_alu.v](tb/tb_alu.v) |
-| 6 | Immediate Generator (`immgen`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 6 | Immediate Generator (`imm_gen`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
 | 7 | Branch Comparator (`branch_comp`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
-| 8 | Data Memory (`dmem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
-| 9 | Control Unit (`control`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 8 | Data Memory (`data_mem`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 9 | Control Unit (`control_unit`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
 
 ---
 
