@@ -46,7 +46,7 @@ RICS_V/
 
 | # | Module | Spec | Verilog | Testbench |
 |---|--------|------|---------|-----------|
-| 1 | Top-level Processor | [spec_top_riscv_processor.md](docs/spec_top_riscv_processor.md) | 🔲 Chưa viết | 🔲 Chưa viết |
+| 1 | Top-level Processor | [spec_top_riscv_processor.md](docs/spec_top_riscv_processor.md) | [riscv_top.v](src/riscv_top.v) | [tb_riscv_top.v](tb/tb_riscv_top.v) |
 | 2 | Program Counter (`pc`) | [spec_pc.md](docs/spec_pc.md) | [pc.v](src/pc.v) | [tb_pc.v](tb/tb_pc.v) | 🔲 Chưa viết |
 | 3 | Instruction Memory (`inst_mem`) | [spec_inst_mem.md](docs/spec_inst_mem.md) | [inst_mem.v](src/inst_mem.v) | [tb_inst_mem.v](tb/tb_inst_mem.v) | 🔲 Chưa viết |
 | 4 | Register File (`reg_file`) | [spec_reg_file.md](docs/spec_reg_file.md) | [reg_file.v](src/reg_file.v) | [tb_reg_file.v](tb/tb_reg_file.v) |
@@ -54,7 +54,7 @@ RICS_V/
 | 6 | Immediate Generator (`imm_gen`) | [spec_imm_gen.md](docs/spec_imm_gen.md) | [imm_gen.v](src/imm_gen.v) | [tb_imm_gen.v](tb/tb_imm_gen.v) | 🔲 Chưa viết |
 | 7 | Branch Comparator (`branch_comp`) | [spec_branch_comp.md](docs/spec_branch_comp.md) | [branch_comp.v](src/branch_comp.v) | [tb_branch_comp.v](tb/tb_branch_comp.v) | 🔲 Chưa viết |
 | 8 | Data Memory (`data_mem`) | [spec_data_mem.md](docs/spec_data_mem.md) | [data_mem.v](src/data_mem.v) | [tb_data_mem.v](tb/tb_data_mem.v) | 🔲 Chưa viết |
-| 9 | Control Unit (`control_unit`) | 🔲 Chưa viết | 🔲 Chưa viết | 🔲 Chưa viết |
+| 9 | Control Unit (`control_unit`) | [spec_control_unit.md](docs/spec_control_unit.md) | [control_unit.v](src/control_unit.v) | [tb_control_unit.v](tb/tb_control_unit.v) | 🔲 Chưa viết |
 
 ---
 
