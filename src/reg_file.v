@@ -4,7 +4,7 @@ module reg_file #(
 ) (
     // Nhom tin hieu dong ho va reset
     input  wire                      clk,
-    input  wire                      rst,
+    input  wire                      rst_n,
 
     // Nhom dieu khien va dia chi
     input  wire                      reg_wen,
@@ -27,9 +27,9 @@ module reg_file #(
     assign data_a = (addr_a == {REG_ADDR_WIDTH{1'b0}}) ? {DATA_WIDTH{1'b0}} : regs[addr_a];
     assign data_b = (addr_b == {REG_ADDR_WIDTH{1'b0}}) ? {DATA_WIDTH{1'b0}} : regs[addr_b];
 
-    // Buoc 3: Ghi du lieu va reset dong bo tai canh len xung clock.
-    always @(posedge clk) begin
-        if (rst) begin
+    // Buoc 3: Ghi du lieu tai canh len clock va reset bat dong bo muc thap.
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
             for (i = 0; i < NUM_REGS; i = i + 1) begin
                 regs[i] <= {DATA_WIDTH{1'b0}};
             end

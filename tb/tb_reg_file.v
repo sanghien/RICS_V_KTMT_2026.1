@@ -7,7 +7,7 @@ module tb_reg_file;
     localparam NUM_REGS       = (1 << REG_ADDR_WIDTH);
 
     reg                      clk;
-    reg                      rst;
+    reg                      rst_n;
     reg                      reg_wen;
     reg [REG_ADDR_WIDTH-1:0] addr_a;
     reg [REG_ADDR_WIDTH-1:0] addr_b;
@@ -29,7 +29,7 @@ module tb_reg_file;
         .REG_ADDR_WIDTH(REG_ADDR_WIDTH)
     ) dut (
         .clk(clk),
-        .rst(rst),
+        .rst_n(rst_n),
         .reg_wen(reg_wen),
         .addr_a(addr_a),
         .addr_b(addr_b),
@@ -93,7 +93,7 @@ module tb_reg_file;
         $timeformat(-9, 0, " ns", 10);
 
         error_count = 0;
-        rst         = 1'b1;
+        rst_n       = 1'b0;
         reg_wen     = 1'b0;
         addr_a      = 5'd0;
         addr_b      = 5'd0;
@@ -108,14 +108,13 @@ module tb_reg_file;
         $display("[%0t] BAT DAU KIEM THU MODULE reg_file", $time);
         $display("========================================");
 
-        // RF-01: Kiem tra reset ban dau
-        @(posedge clk);
+        // RF-01a: Kiem tra reset bat dong bo muc thap ban dau (khong can doi posedge clk)
         #1;
-        rst = 1'b0;
         for (idx = 0; idx < NUM_REGS; idx = idx + 1) begin
             check_ports_quiet("RF-01a Reset ban dau", idx[4:0], idx[4:0], 32'd0, 32'd0);
         end
-        $display("[%0t] [PASS] RF-01a Reset ban dau tat ca x0..x31 ve 0", $time);
+        rst_n = 1'b1;
+        $display("[%0t] [PASS] RF-01a Reset bat dong bo ban dau tat ca x0..x31 ve 0", $time);
 
         // RF-02: Bao ve thanh ghi x0 (ghi vao x0 phai bi bo qua)
         @(negedge clk);
@@ -166,13 +165,12 @@ module tb_reg_file;
         reg_wen = 1'b0;
         check_ports("RF-06b Sau posedge doc gia tri moi", 5'd7, 5'd0, 32'hCAFE_BABE, 32'd0);
 
-        // RF-01b: Reset sau khi da co du lieu
+        // RF-01b: Reset bat dong bo sau khi da co du lieu (khong can doi posedge clk)
         @(negedge clk);
-        rst = 1'b1;
-        @(posedge clk);
+        rst_n = 1'b0;
         #1;
-        rst = 1'b0;
-        check_ports("RF-01b Reset xoa du lieu x7", 5'd7, 5'd10, 32'd0, 32'd0);
+        check_ports("RF-01b Reset bat dong bo xoa x7 ngay lap tuc", 5'd7, 5'd10, 32'd0, 32'd0);
+        rst_n = 1'b1;
 
         // RF-07: Kiem thu ngau nhien 200 chu ky doi chieu voi ref_regs
         for (idx = 0; idx < 200; idx = idx + 1) begin

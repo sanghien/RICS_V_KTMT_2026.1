@@ -45,7 +45,7 @@ Thiết kế và hiện thực bằng Verilog một bộ xử lý RISC-V 32-bit 
 ### 1.3. Quy ước chung
 
 - **Thứ tự byte:** Little-endian (theo chuẩn RISC-V)
-- **Reset:** Đồng bộ, active-high. Khi `rst = 1`, PC được đặt về địa chỉ khởi tạo `PC_RESET` (mặc định `32'h0000_0000`)
+- **Reset:** Bất đồng bộ, tích cực mức thấp (`rst_n`). Khi `rst_n = 0`, các phần tử trạng thái (`PC`, `reg_file`...) được đặt về giá trị khởi tạo ngay lập tức (VD: `PC` về `PC_RESET` mặc định `32'h0000_0000`)
 - **Clock:** Cạnh lên (posedge) cho tất cả phần tử trạng thái
 - **Thanh ghi x0:** Luôn bằng 0, ghi vào x0 không có hiệu lực
 - **Bộ nhớ lệnh (IMEM):** Chỉ đọc (read-only), truy cập bất đồng bộ (combinational read)
@@ -362,8 +362,8 @@ PC: PC = PC + 4                     ← PCSel=pc+4
 
 | # | Module | File Verilog | File Spec | Trạng thái |
 |---|--------|-------------|-----------|-----------|
-| 5.1 | Program Counter (PC) | `pc.v` | `spec_pc.md` | 🔲 Chưa viết |
-| 5.2 | Instruction Memory (IMEM) | `inst_mem.v` | `spec_inst_mem.md` | 🔲 Chưa viết |
+| 5.1 | Program Counter (PC) | `pc.v` | `spec_pc.md` | ✅ Đã có spec + code + tb (chờ sim) |
+| 5.2 | Instruction Memory (IMEM) | `inst_mem.v` | `spec_inst_mem.md` | 📝 Đã viết spec |
 | 5.3 | Register File | `reg_file.v` | `spec_reg_file.md` | ✅ Đã có spec + code + tb (chờ sim) |
 | 5.4 | ALU | `alu.v` | `spec_alu.md` | ✅ Đã verify (PASS) |
 | 5.5 | Immediate Generator | `imm_gen.v` | `spec_imm_gen.md` | 🔲 Chưa viết |
