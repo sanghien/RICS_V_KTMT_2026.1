@@ -362,13 +362,13 @@ PC: PC = PC + 4                     ← PCSel=pc+4
 
 | # | Module | File Verilog | File Spec | Trạng thái |
 |---|--------|-------------|-----------|-----------|
-| 5.1 | Program Counter (PC) | `pc.v` | `spec_pc.md` | ✅ Đã có spec + code + tb (chờ sim) |
-| 5.2 | Instruction Memory (IMEM) | `inst_mem.v` | `spec_inst_mem.md` | 📝 Đã viết spec |
-| 5.3 | Register File | `reg_file.v` | `spec_reg_file.md` | ✅ Đã có spec + code + tb (chờ sim) |
+| 5.1 | Program Counter (PC) | `pc.v` | `spec_pc.md` | ✅ Đã verify (PASS) |
+| 5.2 | Instruction Memory (IMEM) | `inst_mem.v` | `spec_inst_mem.md` | ✅ Đã verify (PASS) |
+| 5.3 | Register File | `reg_file.v` | `spec_reg_file.md` | ✅ Đã verify (PASS) |
 | 5.4 | ALU | `alu.v` | `spec_alu.md` | ✅ Đã verify (PASS) |
-| 5.5 | Immediate Generator | `imm_gen.v` | `spec_imm_gen.md` | 🔲 Chưa viết |
-| 5.6 | Branch Comparator | `branch_comp.v` | `spec_branch_comp.md` | 🔲 Chưa viết |
-| 5.7 | Data Memory (DMEM) | `data_mem.v` | `spec_data_mem.md` | 🔲 Chưa viết |
+| 5.5 | Immediate Generator | `imm_gen.v` | `spec_imm_gen.md` | ✅ Đã verify (PASS) |
+| 5.6 | Branch Comparator | `branch_comp.v` | `spec_branch_comp.md` | ✅ Đã verify (PASS) |
+| 5.7 | Data Memory (DMEM) | `data_mem.v` | `spec_data_mem.md` | ✅ Đã có spec + code + tb (chờ sim) |
 | 5.8 | Control Unit | `control_unit.v` | `spec_control_unit.md` | 🔲 Chưa viết |
 | 5.9 | Top-level Processor | `riscv_top.v` | (file này) | 🔲 Chưa viết |
 
