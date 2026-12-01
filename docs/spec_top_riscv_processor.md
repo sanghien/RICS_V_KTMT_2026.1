@@ -522,21 +522,21 @@ Quy trình:
 
 ---
 
-## 8. Mở rộng: Pipeline 5 tầng (Placeholder)
+## 8. Mở rộng: Pipeline 5 tầng
 
-> **Phần này sẽ được viết chi tiết sau khi hoàn thành Single-Cycle.**
+> **Xem đặc tả chi tiết tại:** [spec_pipeline.md](./spec_pipeline.md)
 
-### 8.1. Dự kiến nội dung
+### 8.1. Tóm tắt kiến trúc
 
-- 5 tầng: IF → ID → EX → MEM → WB
-- Pipeline registers: IF/ID, ID/EX, EX/MEM, MEM/WB
-- Data hazard: Forwarding unit + Stall logic (load-use hazard)
-- Control hazard: Branch resolution + Flush logic
-- Hiệu năng: CPI phân tích
+- 5 tầng: `IF → ID → EX → MEM → WB` (`riscv_pipeline_top.v`, giữ nguyên `riscv_top.v` của Single-Cycle)
+- Thanh ghi tầng: `IF/ID`, `ID/EX`, `EX/MEM`, `MEM/WB`
+- Structural hazard (RegFile): ghi ở nửa chu kỳ đầu (`negedge clk`), đọc ở nửa chu kỳ sau
+- Data hazard: `forwarding_unit.v` (EX/MEM & MEM/WB) + `hazard_unit.v` (Load-Use stall 1 chu kỳ)
+- Control hazard: giải quyết tại EX, flush `IF/ID` và `ID/EX` khi nhảy (`PCSel = 1`)
 
 ### 8.2. Trạng thái
 
-🔲 Chưa bắt đầu — sẽ phát triển sau khi single-cycle hoàn chỉnh và verified.
+📝 Đã viết spec ([spec_pipeline.md](./spec_pipeline.md)) — chuẩn bị code `forwarding_unit`, `hazard_unit`, và `riscv_pipeline_top`.
 
 ---
 
