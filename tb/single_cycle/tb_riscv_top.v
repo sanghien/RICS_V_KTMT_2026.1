@@ -22,7 +22,7 @@ module tb_riscv_top;
     integer i;
     reg [DATA_WIDTH-1:0] exp_fib [0:10];
 
-    // Buoc 1: Gan DUT riscv_top vao testbench (nap chuong trinh dau tien tb/prog_test.hex)
+    // Buoc 1: Gan DUT riscv_top vao testbench (nap chuong trinh dau tien tb/programs/prog_test.hex)
     riscv_top #(
         .ADDR_WIDTH(ADDR_WIDTH),
         .DATA_WIDTH(DATA_WIDTH),
@@ -30,7 +30,7 @@ module tb_riscv_top;
         .IMEM_DEPTH(IMEM_DEPTH),
         .DMEM_DEPTH(DMEM_DEPTH),
         .PC_RESET(PC_RESET),
-        .IMEM_INIT_FILE("tb/prog_test.hex")
+        .IMEM_INIT_FILE("tb/programs/prog_test.hex")
     ) dut (
         .clk(clk),
         .rst_n(rst_n),
@@ -97,7 +97,7 @@ module tb_riscv_top;
         // --------------------------------------------------------------------
         // BAI 1: prog_test.hex (Tong 1..10, sw/lw, lui+ori, jal/jalr)
         // --------------------------------------------------------------------
-        $display("--- [BAI 1] tb/prog_test.hex ---");
+        $display("--- [BAI 1] tb/programs/prog_test.hex ---");
         #12;
         rst_n = 1'b1;
         run_until_pc(32'h0000_003C, 100);
@@ -112,13 +112,13 @@ module tb_riscv_top;
         // --------------------------------------------------------------------
         // BAI 2: prog_fib.hex (Day Fibonacci F0..F10 luu trong DMEM[0..10])
         // --------------------------------------------------------------------
-        $display("--- [BAI 2] tb/prog_fib.hex ---");
+        $display("--- [BAI 2] tb/programs/prog_fib.hex ---");
         @(negedge clk);
         rst_n = 1'b0;
         for (i = 0; i < IMEM_DEPTH; i = i + 1) begin
             dut.u_inst_mem.mem[i] = 32'h0000_0013;
         end
-        $readmemh("tb/prog_fib.hex", dut.u_inst_mem.mem);
+        $readmemh("tb/programs/prog_fib.hex", dut.u_inst_mem.mem);
         #5;
         rst_n = 1'b1;
         run_until_pc(32'h0000_003C, 200);
@@ -131,13 +131,13 @@ module tb_riscv_top;
         // --------------------------------------------------------------------
         // BAI 3: prog_all_isa.hex (Kiem tra cac lenh RV32I con lai)
         // --------------------------------------------------------------------
-        $display("--- [BAI 3] tb/prog_all_isa.hex ---");
+        $display("--- [BAI 3] tb/programs/prog_all_isa.hex ---");
         @(negedge clk);
         rst_n = 1'b0;
         for (i = 0; i < IMEM_DEPTH; i = i + 1) begin
             dut.u_inst_mem.mem[i] = 32'h0000_0013;
         end
-        $readmemh("tb/prog_all_isa.hex", dut.u_inst_mem.mem);
+        $readmemh("tb/programs/prog_all_isa.hex", dut.u_inst_mem.mem);
         #5;
         rst_n = 1'b1;
         run_until_pc(32'h0000_009C, 100);

@@ -1,17 +1,17 @@
 # ĐẶC TẢ THIẾT KẾ — BỘ XỬ LÝ RISC-V RV32I PIPELINE 5 TẦNG
 
 > **Phiên bản:** 0.1 (Draft)
-> **Top-level Verilog:** `src/riscv_pipeline_top.v`
-> **Testbench:** `tb/tb_riscv_pipeline_top.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 8); Slides Chapter 4 (Pipelining)
+> **Top-level Verilog:** `src/pipeline/riscv_pipeline_top.v`
+> **Testbench:** `tb/pipeline/tb_riscv_pipeline_top.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 8); Slides Chapter 4 (Pipelining)
 
 ---
 
 ## 1. Mục tiêu & Nguyên tắc thiết kế
 
 - Nâng cấp bộ xử lý RV32I từ **Single-Cycle** lên **Pipeline 5 tầng** (`IF → ID → EX → MEM → WB`) để tăng thông lượng thực thi lệnh (hướng tới $CPI \approx 1$ khi không có hazard).
-- **Không ghi đè bản Single-Cycle:** Giữ nguyên `src/riscv_top.v` và `tb/tb_riscv_top.v` để đối chiếu kết quả thanh ghi, bộ nhớ và so sánh số chu kỳ thực thi giữa 2 kiến trúc.
-- **Tái sử dụng tối đa các module đã verify:** Dùng lại trực tiếp `alu.v`, `imm_gen.v`, `branch_comp.v`, `inst_mem.v`, `data_mem.v`, `control_unit.v`, `reg_file.v`.
+- **Không ghi đè bản Single-Cycle:** Giữ nguyên `src/single_cycle/riscv_top.v` và `tb/single_cycle/tb_riscv_top.v` để đối chiếu kết quả thanh ghi, bộ nhớ và so sánh số chu kỳ thực thi giữa 2 kiến trúc.
+- **Tái sử dụng tối đa các module đã verify:** Dùng lại trực tiếp các module trong `src/common/` (`alu.v`, `imm_gen.v`, `branch_comp.v`, `inst_mem.v`, `data_mem.v`, `control_unit.v`, `reg_file.v`).
 
 ---
 
@@ -79,7 +79,7 @@ Tất cả thanh ghi pipeline cập nhật đồng bộ tại `posedge clk` và 
 
 ## 4. Xử lý Data Hazard — `forwarding_unit`
 
-> **Module:** `forwarding_unit` (`src/forwarding_unit.v`)
+> **Module:** `forwarding_unit` (`src/pipeline/forwarding_unit.v`)
 
 Xử lý phụ thuộc dữ liệu **RAW (Read-After-Write)** tại tầng EX mà không cần stall (trừ trường hợp Load-Use):
 
@@ -109,7 +109,7 @@ Ngược lại:
 
 ## 5. Xử lý Load-Use & Control Hazard — `hazard_unit`
 
-> **Module:** `hazard_unit` (`src/hazard_unit.v`)
+> **Module:** `hazard_unit` (`src/pipeline/hazard_unit.v`)
 
 ### 5.1. Load-Use Data Hazard (Stall 1 chu kỳ)
 Khi lệnh ở tầng **EX** là lệnh **Load** (`id_ex_is_load == 1`) và `id_ex_rd != 0` trùng với `if_id_rs1` hoặc `if_id_rs2` của lệnh ở tầng **ID**:
@@ -129,8 +129,8 @@ Khi lệnh ở tầng **EX** là lệnh **Load** (`id_ex_is_load == 1`) và `id_
 
 | Bước | Công việc | File |
 |------|-----------|------|
-| 1 | Code & Unit Test `forwarding_unit` | `src/forwarding_unit.v`, `tb/tb_forwarding_unit.v` |
-| 2 | Code & Unit Test `hazard_unit` | `src/hazard_unit.v`, `tb/tb_hazard_unit.v` |
-| 3 | Ghép `riscv_pipeline_top` | `src/riscv_pipeline_top.v` |
-| 4 | Chạy lại 3 bài test hệ thống (`prog_test`, `prog_fib`, `prog_all_isa`) + bài test chuyên biệt **Data/Load-Use/Control Hazard** | `tb/tb_riscv_pipeline_top.v` |
+| 1 | Code & Unit Test `forwarding_unit` | `src/pipeline/forwarding_unit.v`, `tb/pipeline/tb_forwarding_unit.v` |
+| 2 | Code & Unit Test `hazard_unit` | `src/pipeline/hazard_unit.v`, `tb/pipeline/tb_hazard_unit.v` |
+| 3 | Ghép `riscv_pipeline_top` | `src/pipeline/riscv_pipeline_top.v` |
+| 4 | Chạy lại 3 bài test hệ thống (`tb/programs/prog_*.hex`) + bài test chuyên biệt **Data/Load-Use/Control Hazard** | `tb/pipeline/tb_riscv_pipeline_top.v` |
 | 5 | So sánh kết quả & số chu kỳ với `riscv_top` (Single-Cycle) | Log & Waveform |

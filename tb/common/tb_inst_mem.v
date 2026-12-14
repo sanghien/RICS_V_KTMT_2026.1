@@ -15,12 +15,12 @@ module tb_inst_mem;
     localparam NOP_INST = 32'h0000_0013;
     integer error_count;
 
-    // Buoc 1: Gan DUT vao testbench (nap chuong trinh mau tu tb/test_imem.hex)
+    // Buoc 1: Gan DUT vao testbench (nap chuong trinh mau tu tb/common/test_imem.hex)
     inst_mem #(
         .ADDR_WIDTH(ADDR_WIDTH),
         .DATA_WIDTH(DATA_WIDTH),
         .IMEM_DEPTH(IMEM_DEPTH),
-        .INIT_FILE("tb/test_imem.hex")
+        .INIT_FILE("tb/common/test_imem.hex")
     ) dut (
         .addr(addr),
         .inst(inst)

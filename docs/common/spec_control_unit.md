@@ -1,9 +1,9 @@
 # Đặc tả Module: Control Unit
 
 > **Module:** `control_unit`
-> **File Verilog:** `src/control_unit.v`
-> **File Testbench:** `tb/tb_control_unit.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 5.8 & 6.1–6.5; Chapter 3 Slide 79)
+> **File Verilog:** `src/common/control_unit.v`
+> **File Testbench:** `tb/common/tb_control_unit.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 5.8 & 6.1–6.5; Chapter 3 Slide 79)
 
 ---
 
@@ -18,7 +18,7 @@ Control Unit (`control_unit`) là khối **mạch tổ hợp thuần tuý (combi
 
 ## 2. Bảng Port I/O
 
-> Tên tín hiệu khớp hoàn toàn với slides môn học và mục 6.1 trong [spec_top_riscv_processor.md](./spec_top_riscv_processor.md).
+> Tên tín hiệu khớp hoàn toàn với slides môn học và mục 6.1 trong [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md).
 
 | Tên port | Hướng | Độ rộng (bit) | Mô tả |
 |----------|-------|---------------|-------|

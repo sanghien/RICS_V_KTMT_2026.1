@@ -1,9 +1,9 @@
 # Đặc tả Module: Program Counter (PC)
 
 > **Module:** `pc`
-> **File Verilog:** `src/pc.v`
-> **File Testbench:** `tb/tb_pc.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 1.3, 1.4 & 5.1)
+> **File Verilog:** `src/common/pc.v`
+> **File Testbench:** `tb/common/tb_pc.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 1.3, 1.4 & 5.1)
 
 ---
 

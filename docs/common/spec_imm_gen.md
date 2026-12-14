@@ -1,9 +1,9 @@
 # Đặc tả Module: Immediate Generator (ImmGen)
 
 > **Module:** `imm_gen`
-> **File Verilog:** `src/imm_gen.v`
-> **File Testbench:** `tb/tb_imm_gen.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 3.1, 5.5 & 6.4)
+> **File Verilog:** `src/common/imm_gen.v`
+> **File Testbench:** `tb/common/tb_imm_gen.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 3.1, 5.5 & 6.4)
 
 ---
 

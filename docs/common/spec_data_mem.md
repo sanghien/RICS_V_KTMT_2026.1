@@ -1,9 +1,9 @@
 # Đặc tả Module: Data Memory (DMEM)
 
 > **Module:** `data_mem`
-> **File Verilog:** `src/data_mem.v`
-> **File Testbench:** `tb/tb_data_mem.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 1.3, 1.4, 2.1 & 5.7)
+> **File Verilog:** `src/common/data_mem.v`
+> **File Testbench:** `tb/common/tb_data_mem.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 1.3, 1.4, 2.1 & 5.7)
 
 ---
 

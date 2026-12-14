@@ -1,9 +1,9 @@
 # Đặc tả Module: Register File (RF)
 
 > **Module:** `reg_file`
-> **File Verilog:** `src/reg_file.v`
-> **File Testbench:** `tb/tb_reg_file.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 1.3 & 5.3)
+> **File Verilog:** `src/common/reg_file.v`
+> **File Testbench:** `tb/common/tb_reg_file.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 1.3 & 5.3)
 
 ---
 

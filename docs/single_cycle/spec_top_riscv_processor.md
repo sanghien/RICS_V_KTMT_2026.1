@@ -362,15 +362,15 @@ PC: PC = PC + 4                     ← PCSel=pc+4
 
 | # | Module | File Verilog | File Spec | Trạng thái |
 |---|--------|-------------|-----------|-----------|
-| 5.1 | Program Counter (PC) | `pc.v` | `spec_pc.md` | ✅ Đã verify (PASS) |
-| 5.2 | Instruction Memory (IMEM) | `inst_mem.v` | `spec_inst_mem.md` | ✅ Đã verify (PASS) |
-| 5.3 | Register File | `reg_file.v` | `spec_reg_file.md` | ✅ Đã verify (PASS) |
-| 5.4 | ALU | `alu.v` | `spec_alu.md` | ✅ Đã verify (PASS) |
-| 5.5 | Immediate Generator | `imm_gen.v` | `spec_imm_gen.md` | ✅ Đã verify (PASS) |
-| 5.6 | Branch Comparator | `branch_comp.v` | `spec_branch_comp.md` | ✅ Đã verify (PASS) |
-| 5.7 | Data Memory (DMEM) | `data_mem.v` | `spec_data_mem.md` | ✅ Đã verify (PASS) |
-| 5.8 | Control Unit | `control_unit.v` | `spec_control_unit.md` | ✅ Đã verify (PASS) |
-| 5.9 | Top-level Processor | `riscv_top.v` | (file này) | ✅ Đã có spec + code + tb (chờ sim) |
+| 5.1 | Program Counter (PC) | `src/common/pc.v` | `docs/common/spec_pc.md` | ✅ Đã verify (PASS) |
+| 5.2 | Instruction Memory (IMEM) | `src/common/inst_mem.v` | `docs/common/spec_inst_mem.md` | ✅ Đã verify (PASS) |
+| 5.3 | Register File | `src/common/reg_file.v` | `docs/common/spec_reg_file.md` | ✅ Đã verify (PASS) |
+| 5.4 | ALU | `src/common/alu.v` | `docs/common/spec_alu.md` | ✅ Đã verify (PASS) |
+| 5.5 | Immediate Generator | `src/common/imm_gen.v` | `docs/common/spec_imm_gen.md` | ✅ Đã verify (PASS) |
+| 5.6 | Branch Comparator | `src/common/branch_comp.v` | `docs/common/spec_branch_comp.md` | ✅ Đã verify (PASS) |
+| 5.7 | Data Memory (DMEM) | `src/common/data_mem.v` | `docs/common/spec_data_mem.md` | ✅ Đã verify (PASS) |
+| 5.8 | Control Unit | `src/common/control_unit.v` | `docs/common/spec_control_unit.md` | ✅ Đã verify (PASS) |
+| 5.9 | Top-level Processor | `src/single_cycle/riscv_top.v` | (file này) | ✅ Đã verify (PASS) |
 
 ### 5.x. Template — Cấu trúc spec cho mỗi module
 
@@ -524,7 +524,7 @@ Quy trình:
 
 ## 8. Mở rộng: Pipeline 5 tầng
 
-> **Xem đặc tả chi tiết tại:** [spec_pipeline.md](./spec_pipeline.md)
+> **Xem đặc tả chi tiết tại:** [spec_pipeline.md](../pipeline/spec_pipeline.md)
 
 ### 8.1. Tóm tắt kiến trúc
 
@@ -536,7 +536,7 @@ Quy trình:
 
 ### 8.2. Trạng thái
 
-📝 Đã viết spec ([spec_pipeline.md](./spec_pipeline.md)) — chuẩn bị code `forwarding_unit`, `hazard_unit`, và `riscv_pipeline_top`.
+📝 Đã viết spec ([spec_pipeline.md](../pipeline/spec_pipeline.md)) — chuẩn bị code `forwarding_unit`, `hazard_unit`, và `riscv_pipeline_top`.
 
 ---
 

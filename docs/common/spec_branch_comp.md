@@ -1,9 +1,9 @@
 # Đặc tả Module: Branch Comparator (BrComp)
 
 > **Module:** `branch_comp`
-> **File Verilog:** `src/branch_comp.v`
-> **File Testbench:** `tb/tb_branch_comp.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 5.6, 6.1 & 6.5; Chapter 3 Slide 53–54)
+> **File Verilog:** `src/common/branch_comp.v`
+> **File Testbench:** `tb/common/tb_branch_comp.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 5.6, 6.1 & 6.5; Chapter 3 Slide 53–54)
 
 ---
 

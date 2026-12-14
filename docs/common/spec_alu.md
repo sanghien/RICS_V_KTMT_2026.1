@@ -1,9 +1,9 @@
 # Đặc tả Module: Arithmetic Logic Unit (ALU)
 
 > **Module:** `alu`
-> **File Verilog:** `src/alu.v`
-> **File Testbench:** `tb/tb_alu.v`
-> **Tham chiếu:** [spec_top_riscv_processor.md](./spec_top_riscv_processor.md) (Mục 5.4 & 6.3)
+> **File Verilog:** `src/common/alu.v`
+> **File Testbench:** `tb/common/tb_alu.v`
+> **Tham chiếu:** [spec_top_riscv_processor.md](../single_cycle/spec_top_riscv_processor.md) (Mục 5.4 & 6.3)
 
 ---
 

@@ -1,15 +1,17 @@
 # ============================================================================
-# Makefile - RISC-V RV32I Processor (QuestaSim & Verilator)
+# Makefile - RISC-V RV32I Processor (Single-Cycle & Pipeline 5 tang)
 # Cach dung:
-#   make sim  MOD=alu      -> Compile, chay mo phong, luu sim/alu.log & sim/alu.wlf
-#   make wave MOD=alu      -> Mo lai waveform sim/alu.wlf tren GUI QuestaSim
-#   make lint MOD=alu      -> Kiem tra lint bang Verilator (chu yeu dung tren Ubuntu)
-#   make clean             -> Xoa cac thu muc/file tam (work, sim, transcript)
+#   make sim  MOD=alu                  -> Tu tim tb_alu.v trong tb/common, single_cycle, pipeline
+#   make sim  MOD=riscv_top            -> Chay mo phong Single-Cycle
+#   make sim  MOD=riscv_pipeline_top   -> Chay mo phong Pipeline 5 tang
+#   make wave MOD=riscv_top            -> Mo lai waveform sim/riscv_top.wlf tren GUI QuestaSim
+#   make lint                          -> Kiem tra lint toan bo RTL bang Verilator (Ubuntu)
+#   make clean                         -> Xoa cac thu muc/file tam (work, sim, transcript)
 # ============================================================================
 
-MOD       ?= alu
-SRC_FILES := $(wildcard src/*.v)
-TB_FILE   := tb/tb_$(MOD).v
+MOD       ?= riscv_top
+SRC_FILES := $(wildcard src/common/*.v src/single_cycle/*.v src/pipeline/*.v)
+TB_FILE   := $(firstword $(wildcard tb/common/tb_$(MOD).v tb/single_cycle/tb_$(MOD).v tb/pipeline/tb_$(MOD).v))
 LOG_FILE  := sim/$(MOD).log
 WLF_FILE  := sim/$(MOD).wlf
 
@@ -29,6 +31,9 @@ endif
 all: sim
 
 compile:
+ifeq ($(TB_FILE),)
+	$(error Khong tim thay testbench tb_$(MOD).v trong tb/common, tb/single_cycle hay tb/pipeline)
+endif
 	$(MKDIR_WORK)
 	vlog -work work $(SRC_FILES) $(TB_FILE)
 
@@ -47,7 +52,7 @@ clean:
 
 help:
 	@echo "Cac lenh ho tro:"
-	@echo "  make sim  MOD=<ten_module>  : Compile va chay mo phong (mac dinh MOD=alu)"
+	@echo "  make sim  MOD=<ten_module>  : Compile va chay mo phong (vd: alu, riscv_top, riscv_pipeline_top)"
 	@echo "  make wave MOD=<ten_module>  : Mo lai waveform da luu"
-	@echo "  make lint MOD=<ten_module>  : Lint check bang Verilator"
+	@echo "  make lint                   : Lint check toan bo RTL bang Verilator"
 	@echo "  make clean                  : Don dep thu muc work/, sim/, transcript"
